@@ -1,11 +1,9 @@
-# goal-eval-loop
+# Evaluating an agent’s progress toward a goal
 
-A dependency-free simulator of the **goal-condition loop** pattern used by
-autonomous coding agents (e.g. the `/goal` command in
-[Claude Code](https://docs.claude.com/en/docs/claude-code/overview)): an
-expensive worker model keeps taking turns until a cheap evaluator model,
-reading only the conversation transcript, confirms a user-written completion
-condition.
+Simulate a worker that keeps taking turns until a second model judges
+the goal complete. The evaluator sees only the conversation transcript.
+The example illustrates a goal-based stopping rule like the `/goal`
+workflow in [Claude Code](https://docs.claude.com/en/docs/claude-code/overview).
 
 The pattern's whole failure surface lives in one place — **how the condition
 is worded** — because:
@@ -39,17 +37,7 @@ is the *control flow*, which transfers directly to real goal-driven loops.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    C[Goal condition] --> L[Goal loop]
-    L -->|turn n| W[Worker model - expensive]
-    W -->|prose + command output| T[(Transcript)]
-    T --> E[Evaluator model - cheap]
-    C --> E
-    E -->|met + reason| L
-    L -->|not met, under cap| W
-    L -->|met or turn cap| DONE[Stop + status]
-```
+![Evaluating an agent’s progress toward a goal workflow from Goal condition to Stop + status](docs/architecture.svg)
 
 ## Run it
 
